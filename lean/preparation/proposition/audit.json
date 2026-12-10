@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the empty function is a unique member of the subtype since both vertex conditions are vacuously true.",
+      "clause": "matching-carrier",
+      "conclusion": "The carrier enumerates each perfect matching once, so the later finite count concerns every source matching of that size.",
+      "definitions": "Subtracting one maps the paper’s ordered set [2n] to Fin (2 * n). A fixed-point-free involution encodes each unordered matched pair in both directions, with its arc oriented by the vertex order.",
+      "dependencies": "Fin provides the finite ordered vertices and subtype finiteness gives Fintype.ofFinite. The target uses Mathlib for the finite count.",
+      "hypotheses": "The two predicates require involutivity and the absence of fixed points. These impose exactly the perfect matching condition and admit disconnected matchings as in Section 4.",
+      "nonvacuity": "For positive n, consecutive pairs (1,2), (3,4), and so on form a perfect matching. The carrier has a member at every size.",
+      "quantifiers": "The size n ranges over all natural numbers and the involution equations hold for every vertex v.",
+      "scope_and_credit": "The carrier is the ordinary matching family Mn of the three paper authors, Section 4 p. 18. The registration uses the complete P1 size range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n less than 3, there cannot be six distinct endpoints, so no length-three pattern occurs. Equality of i and j gives false on each side of the comparison.",
+      "clause": "occurrence",
+      "conclusion": "The comparison of right endpoints is equivalent to the reversed comparison of the permutation labels. This is the matching convention of Figure 1, corroborated by Theorem 24 identifying 123 as nesting and 321 as crossing.",
+      "definitions": "StrictMono l orders the left endpoints. The index 2 in Fin 3 is the last opener. Its strict comparison with each m.1 (l i) places every right endpoint after all left endpoints.",
+      "dependencies": "The definition uses only the ordered Fin types, the matching involution and ordinary strict order. The pattern list supplies permutations of three labels.",
+      "hypotheses": "Only triples of arcs from the given matching are eligible. Involutivity ensures distinct mates and the opener-closer separation makes the six endpoints distinct.",
+      "nonvacuity": "The matching with arcs (1,6), (2,5), (3,4) exhibits 123. The matching with arcs (1,4), (2,5), (3,6) exhibits 321, illustrating the reversal.",
+      "quantifiers": "Existence of an increasing triple of openers is followed by universal checks on all three closers and every ordered index pair i,j in Fin 3.",
+      "scope_and_credit": "Section 4 pp. 18–19 and Figure 1 determine the authors’ matching occurrence convention. Page 20 confirms that 123 corresponds to nesting and 321 to crossing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is zero, one or two, every matching avoids the set because occurrences require six distinct vertices.",
+      "clause": "avoidance",
+      "conclusion": "Avoidance requires absence of every one of the three patterns. A matching containing even one of them fails the filter predicate.",
+      "definitions": "The three vectors subtract one from the labels of 123, 132 and 213 respectively, preserving their relative order and no other label arrangements are included.",
+      "dependencies": "The finite set literal supplies the exact P1 patterns and BSSP1.Occurs defines each forbidden occurrence. The definition has no additional classification premise.",
+      "hypotheses": "Pattern occurrence is tested on the full matching with the exact all-openers-before-closers convention established by the previous clause.",
+      "nonvacuity": "For all n, the matching of adjacent consecutive pairs contains no triple with all openers preceding all closers, so at least one avoider exists.",
+      "quantifiers": "For each size and every matching, the universal quantifier covers every member p of the specified three-element pattern set.",
+      "scope_and_credit": "Page 33 Question 1 explicitly specifies P1 = {123, 132, 213}. The P13 clause has a different pattern set and its enumeration is a separate obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matching gives a0 = 1. At n = 1 and n = 2 all matchings are eligible, yielding the paper’s first positive-size values 1 and 3.",
+      "clause": "count-series",
+      "conclusion": "The coefficient of z^n in A is the natural number count embedded in ℤ. Equality of formal series therefore specifies the enumeration at every size.",
+      "definitions": "Finset.univ lists the complete finite subtype of involutions. Filtering by Avoids and taking card implements the paper’s |Mn(P1)| from equation (1).",
+      "dependencies": "Fintype.ofFinite and classical filtering provide Finset cardinality. PowerSeries.mk and the natural-to-integer cast place the counts in the required formal series.",
+      "hypotheses": "The sole restriction on a counted perfect matching is avoidance of P1. No connectedness, positivity of n, or Ferrers board shape is imposed.",
+      "nonvacuity": "Finiteness makes each count meaningful, and the adjacent-pair matching proves at least one counted object at every size.",
+      "quantifiers": "The finite count is defined for every n : ℕ and PowerSeries.mk assigns this count to every coefficient index n.",
+      "scope_and_credit": "Equation (1), p. 19, gives an = |Mn(P)| and Table 2, p. 7, records P1 as Class V with n from 1 through 8. The target extends this enumeration to include the empty matching.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient of H is C0 F3 = 2. Multiplication by z removes the constant term of zH regardless of the higher coefficients.",
+      "clause": "weight-series",
+      "conclusion": "H has coefficient Ck F(k+3) at degree k, exactly the weight series stated in the frozen mathematical reading and the fixed enumeration dossier.",
+      "definitions": "Mathlib catalan k and Nat.fib (k + 3) are the specified Catalan number and Fibonacci number shifted by exactly three. Their natural product is cast to ℤ.",
+      "dependencies": "The target imports Mathlib Catalan.Basic, Nat.Fib.Basic and PowerSeries.Basic for these definitions and the integer series constructor.",
+      "hypotheses": "The Fibonacci normalization is F0 = 0 and F1 = 1. The standard Catalan sequence starts at C0 = 1, with no positive-index restriction.",
+      "nonvacuity": "Both coefficient sequences are defined for every natural index and the formal series exists without any requirement concerning analytic convergence.",
+      "quantifiers": "The formal coefficient function assigns a value for every index k : ℕ, including zero, and A contains the counts for every n : ℕ.",
+      "scope_and_credit": "The paper asks for the enumeration without specifying H. The Catalan-Fibonacci expression is the existing TrureTuring answer recorded under TripleAvoidingMatchings.result in the archived dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero forces A0 = 1, agreeing with the empty matching. Each higher coefficient is determined by the lower coefficients because the denominator has constant coefficient one.",
+      "clause": "enumeration-identity",
+      "conclusion": "Multiplying the target equality by the formal unit inverse yields A = (1 − zH)/(1 − z − zH), which uniquely determines the source counts at every degree. The statement asks for a proof of this equality.",
+      "definitions": "PowerSeries.X is the formal variable z, BSSP1.countSeries is A, and BSSP1.catalanFibSeries is H. The expression reads (1 − z − zH) A = 1 − zH.",
+      "dependencies": "Integer formal power series support addition, subtraction, multiplication and inversion of a series with unit constant coefficient. The fixed dossier records precisely this identity for the P1 count.",
+      "hypotheses": "The constant term of the denominator 1 − z − zH is one. It is therefore invertible over ℤ[[z]] without any extra premise or convergence assumption.",
+      "nonvacuity": "The counts and H are fixed concrete series rather than arbitrary existential parameters, so the equality can fail if a source count disagrees with the predicted coefficient.",
+      "quantifiers": "The unparameterized proposition is equality of entire power series, hence equality of coefficients at every natural index, including zero.",
+      "scope_and_credit": "The original question is attributed to Biswas, Shankar and Sivasubramanian, p. 33, first clause. The generating function is attributed to the TrureTuring contributors at the fixed revision cited in the prior-solution reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At z-degree zero, the fraction has coefficient one and the product identity has A0 = 1. There are no exceptional numerical values of z to exclude in a formal-series statement.",
+      "clause": "fraction-equivalence",
+      "conclusion": "Cross-multiplication of the displayed fraction yields exactly the Lean product identity in the displayed order, and multiplication by the inverse recovers the fraction.",
+      "definitions": "The fraction denotes multiplication by the formal inverse of 1 − z − zH in the commutative ring of integer formal power series.",
+      "dependencies": "The equivalence uses the power series ring operations and the standard unit criterion for formal power series, with integer coefficients.",
+      "hypotheses": "The denominator’s constant coefficient is exactly one because both z and zH have constant coefficient zero. This is sufficient for a unit inverse over ℤ.",
+      "nonvacuity": "The denominator has a formal inverse, making the claimed quotient well-defined, and the coefficient tests distinguish any incorrect count.",
+      "quantifiers": "Both identities concern the same entire formal series with no omitted indices and no quantified real or complex variable.",
+      "scope_and_credit": "The fraction comes from the fixed TrureTuring solution record. The original paper poses enumeration and gives finite initial counts, so the exact formula is credited to the later source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00155d66bd9e111476a6bbe5a98687542d6494a6a913015cff8deb1f63029342",
+  "repository": "lean4human/L4H-20261210-072550-15AE-BiswasShankarSivasubramanianP1Matchings",
+  "reviewer_operation": "site-review-GAqwsKgGv6hXe-lVe6mijWn4JZpzZt0MGQw3bBxojJI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently checked the first clause of Question 1 on p. 33 against Section 4, equation (1), Figure 1 and the Class V row of Table 2. The ordinary perfect-matching carrier, all three arc occurrence requirements, all three forbidden patterns, every size including zero, the exact coefficient function, Catalan-Fibonacci indices and positive generating-function identity are represented by the anchored clauses. The numerator and denominator match the exact enumeration in the archived solution dossier. The separate P13 question is recorded at p. 33 and Class X of Table 2. The decoded request and actual response preserve both language versions and their formula meanings, and the English statement and assumptions match the frozen README verbatim. The paper authors receive credit for the question and the later TrureTuring contributors for the explicit formula.",
+  "source_digest": "95f5db976d0c438d52a38b9eed3608bd225b58940a93a8bf21a34a36ad908fc1",
+  "target_id": "proposition"
+}
