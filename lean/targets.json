@@ -24,6 +24,30 @@
           "value": "该生成函数用卡塔兰数与斐波那契数给出所有大小的避模式完美匹配数。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 0 the unique empty matching contributes one. For n = 1,2 the three-arc condition is impossible, and the counts agree with the first two positive-size entries of Table 2. Both sides of the product have constant coefficient one when the count series has its required empty count.",
+        "correspondence": {
+          "conclusion": "The fixed equality (1 − z − zH)A = 1 − zH determines the complete coefficient sequence because the multiplier has constant coefficient one. The coefficients of H are catalan k times Nat.fib (k + 3).",
+          "correspondence": "The order-preserving shift between [2n] and Fin (2*n) gives the same arcs and relative label order. The filter cardinality matches equation (1). Formal series equality supplies an answer for every size, and the archived solution dossier records the displayed Catalan-Fibonacci formula.",
+          "definitions": "BSSP1.Matching is the fixed-point-free involution model of perfect matchings on the ordered set. BSSP1.Occurs selects three arcs with all left endpoints before all right endpoints and reversed right-endpoint label order. BSSP1.Avoids quantifies over the exact three zero-based vectors.",
+          "hypotheses": "Every vertex is paired exactly once, and the only filter is avoidance of the stated patterns. All natural sizes are allowed including zero, consistent with the ordinary empty matching convention.",
+          "reviewer": "site-review-GAqwsKgGv6hXe-lVe6mijWn4JZpzZt0MGQw3bBxojJI",
+          "scope": "This registration covers the P1 clause of Question 1, with the separate P13 clause recorded at the same source location and Class X of Table 2. The paper leaves both enumerations open and the prior-solution reference credits the later fixed P1 result.",
+          "source_statement": "arXiv:2609.08562v1, p. 33, Section 6, Question 1 first clause asks to enumerate matchings avoiding P1 = {123, 132, 213}. Section 4 pp. 18–19, equation (1) and Figure 1 define the relevant matching count and pattern convention."
+        },
+        "dependencies": "The frozen target imports only the stated Mathlib Catalan, Fibonacci and formal power series modules. Its remaining matching and counting definitions are supplied verbatim in Target.lean. The later proof may use the pinned TrureTuring result, independently of the target definition.",
+        "domains": "Sizes and coefficient indices are natural numbers. Vertices and pattern positions are finite ordered types. Counts are natural numbers and the formal series coefficients are integers.",
+        "evidence": {
+          "audit_sha256": "0b31b79b3583a1e044cd5fe7cdc431cae2a18fc744f4df93965a2e78b972d1bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00155d66bd9e111476a6bbe5a98687542d6494a6a913015cff8deb1f63029342"
+        },
+        "nonvacuity": "For each n, matching adjacent consecutive vertices gives a P1-avoider. The count series and the weight series are fixed by total coefficient functions, and the denominator is a formal unit, so there is a unique specified candidate enumeration.",
+        "preparer": "site-publication-51226262556d8c972a0bce778bc11a831fb8b699",
+        "reviewer": "site-review-GAqwsKgGv6hXe-lVe6mijWn4JZpzZt0MGQw3bBxojJI",
+        "source_sha256": "95f5db976d0c438d52a38b9eed3608bd225b58940a93a8bf21a34a36ad908fc1",
+        "target_digest": "6400df60f5c6194b8b1bcf7d61c0fdaf00d68264b5c1360234e31599b31caf7f"
+      },
       "source": {
         "authors": [
           "Sucharita Biswas",
@@ -36,7 +60,7 @@
         "revision": "51226262556d8c972a0bce778bc11a831fb8b699",
         "sha256": "95f5db976d0c438d52a38b9eed3608bd225b58940a93a8bf21a34a36ad908fc1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6400df60f5c6194b8b1bcf7d61c0fdaf00d68264b5c1360234e31599b31caf7f"
     }
   }
