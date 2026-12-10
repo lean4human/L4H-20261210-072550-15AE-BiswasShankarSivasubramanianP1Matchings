@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072550-15AE-BiswasShankarSivasubramanianP1Matchings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, let $a_n$ count the perfect matchings of the ordered set $[2n]=\\{1,\\ldots,2n\\}$ avoiding $P_1=\\{123,132,213\\}$. Draw each matched pair as an arc from its smaller endpoint to its larger one. A pattern $p=p_1p_2p_3$ occurs if three arcs $(\\ell_i,r_i)$ satisfy\n$$\\ell_1<\\ell_2<\\ell_3<\\min(r_1,r_2,r_3)$$\nand $r_i<r_j$ if and only if $p_i>p_j$ for all $i,j\\in\\{1,2,3\\}$. A matching avoids $P_1$ if no pattern in $P_1$ occurs.\n\nEnumerate these matchings for every $n$. The Lean target verifies the following generating function. Let $C_k$ be the $k$th Catalan number, let $F_k$ be the Fibonacci numbers with $F_0=0$ and $F_1=1$, and put\n$$A(z)=\\sum_{n\\ge 0}a_nz^n,\\qquad H(z)=\\sum_{k\\ge 0}C_kF_{k+3}z^k.$$\nProve that\n$$A(z)=\\frac{1-zH(z)}{1-z-zH(z)}.$$\nThe denominator has coefficient $1$ in degree zero, so the Lean target states the equivalent product identity $(1-z-zH(z))A(z)=1-zH(z)$ in $\\mathbb{Z}[[z]]$.",
+          "title": "Biswas–Shankar–Sivasubramanian Question 1 on perfect matchings avoiding {123, 132, 213}",
+          "value": "The generating function gives the number of avoiders in every size from the Catalan and Fibonacci numbers."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，令 $a_n$ 为有序集合 $[2n]=\\{1,\\ldots,2n\\}$ 上避开模式集 $P_1=\\{123,132,213\\}$ 的完美匹配数。把每一对匹配顶点画成一条从较小端点到较大端点的弧。若存在三条弧 $(\\ell_i,r_i)$ 满足\n$$\\ell_1<\\ell_2<\\ell_3<\\min(r_1,r_2,r_3)$$\n且对任意 $i,j\\in\\{1,2,3\\}$ 都有 $r_i<r_j$ 当且仅当 $p_i>p_j$，就称模式 $p=p_1p_2p_3$ 出现。若 $P_1$ 中的三个模式均未出现，则称该匹配避开 $P_1$。\n\n求所有 $n$ 对应的匹配数。Lean 目标验证如下生成函数。记 $C_k$ 为第 $k$ 个卡塔兰数，$F_k$ 为满足 $F_0=0$ 和 $F_1=1$ 的斐波那契数列，并令\n$$A(z)=\\sum_{n\\ge 0}a_nz^n,\\qquad H(z)=\\sum_{k\\ge 0}C_kF_{k+3}z^k.$$\n证明\n$$A(z)=\\frac{1-zH(z)}{1-z-zH(z)}.$$\n分母的零次项系数为 $1$，因此 Lean 目标采用 $\\mathbb{Z}[[z]]$ 中等价的乘积恒等式 $(1-z-zH(z))A(z)=1-zH(z)$。",
+          "title": "Biswas–Shankar–Sivasubramanian 问题 1（避开 {123, 132, 213} 的完美匹配计数）",
+          "value": "该生成函数用卡塔兰数与斐波那契数给出所有大小的避模式完美匹配数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sucharita Biswas",
+          "Umesh Shankar",
+          "Sivaramakrishnan Sivasubramanian"
+        ],
+        "locator": "arXiv:2609.08562v1, p. 33, §6, Question 1, the P₁ = {123, 132, 213} clause.",
+        "path": "README.md",
+        "prior_credit": "Biswas, Shankar and Sivasubramanian posed the P₁ enumeration in Question 1 and listed counts for n = 1 through 8 in Table 2. The TrureTuring contributors proved the generating function for all sizes in the cited fixed Lean declaration.",
+        "revision": "51226262556d8c972a0bce778bc11a831fb8b699",
+        "sha256": "95f5db976d0c438d52a38b9eed3608bd225b58940a93a8bf21a34a36ad908fc1"
+      },
+      "state": "preparing",
+      "target_digest": "6400df60f5c6194b8b1bcf7d61c0fdaf00d68264b5c1360234e31599b31caf7f"
+    }
+  }
 }
