@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each vertex belongs to exactly one pair. Every perfect matching of the ordered vertex set is eligible, and the empty matching is included at $n=0$.",
+      "id": "matching-carrier",
+      "lean_fragment": "abbrev BSSP1.Matching (n : ℕ) : Type :=\n  { σ : Fin (2 * n) → Fin (2 * n) // ∀ v, σ (σ v) = v ∧ σ v ≠ v }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern $p=p_1p_2p_3$ occurs if three arcs $(\\ell_i,r_i)$ satisfy\n$$\\ell_1<\\ell_2<\\ell_3<\\min(r_1,r_2,r_3)$$\nand $r_i<r_j$ if and only if $p_i>p_j$ for all $i,j\\in\\{1,2,3\\}$.",
+      "id": "occurrence",
+      "lean_fragment": "∃ l : Fin 3 → Fin (2 * n), StrictMono l ∧ (∀ i, l 2 < m.1 (l i)) ∧\n    ∀ i j, m.1 (l i) < m.1 (l j) ↔ p j < p i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matching avoids $P_1$ if no pattern in $P_1$ occurs.",
+      "id": "avoidance",
+      "lean_fragment": "def BSSP1.patterns : Set (Fin 3 → Fin 3) := {![0, 1, 2], ![0, 2, 1], ![1, 0, 2]}\n\ndef BSSP1.Avoids {n : ℕ} (m : BSSP1.Matching n) : Prop :=\n  ∀ p ∈ BSSP1.patterns, ¬ BSSP1.Occurs m p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $a_n$ count the perfect matchings of the ordered set $[2n]=\\{1,\\ldots,2n\\}$ avoiding $P_1=\\{123,132,213\\}$.",
+      "id": "count-series",
+      "lean_fragment": "noncomputable def BSSP1.count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun m : BSSP1.Matching n => BSSP1.Avoids m).card\n\nnoncomputable def BSSP1.countSeries : PowerSeries ℤ :=\n  PowerSeries.mk fun n => (BSSP1.count n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_k$ be the $k$th Catalan number, let $F_k$ be the Fibonacci numbers with $F_0=0$ and $F_1=1$, and put\n$$A(z)=\\sum_{n\\ge 0}a_nz^n,\\qquad H(z)=\\sum_{k\\ge 0}C_kF_{k+3}z^k.$$",
+      "id": "weight-series",
+      "lean_fragment": "noncomputable def BSSP1.catalanFibSeries : PowerSeries ℤ :=\n  PowerSeries.mk fun k => ((catalan k * Nat.fib (k + 3) : ℕ) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Enumerate these matchings for every $n$. The Lean target verifies the following generating function.",
+      "id": "enumeration-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - PowerSeries.X - PowerSeries.X * BSSP1.catalanFibSeries) * BSSP1.countSeries =\n    1 - PowerSeries.X * BSSP1.catalanFibSeries",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(z)=\\frac{1-zH(z)}{1-z-zH(z)}.$$\nThe denominator has coefficient $1$ in degree zero, so the Lean target states the equivalent product identity $(1-z-zH(z))A(z)=1-zH(z)$ in $\\mathbb{Z}[[z]]$.",
+      "id": "fraction-equivalence",
+      "lean_fragment": "(1 - PowerSeries.X - PowerSeries.X * BSSP1.catalanFibSeries) * BSSP1.countSeries =\n    1 - PowerSeries.X * BSSP1.catalanFibSeries",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51226262556d8c972a0bce778bc11a831fb8b699",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the ordinary ordered matching count and an explicit Catalan-Fibonacci generating function for all sizes. The unit constant term makes the product identity equivalent to the recorded quotient and determines every coefficient.",
+      "credit": "Sucharita Biswas, Umesh Shankar and Sivaramakrishnan Sivasubramanian posed Question 1 in arXiv:2609.08562v1, p. 33. The Catalan-Fibonacci formula and fixed formal result are credited to the TrureTuring contributors, TripleAvoidingMatchings.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The 2026 paper classifies the triples of patterns into eleven shape-Wilf classes and leaves two matching enumerations open. The first clause of Question 1 asks for the counts for P1, whose first eight positive-size values appear in Table 2.",
+      "statement": "For each integer $n\\ge 0$, let $a_n$ count the perfect matchings of the ordered set $[2n]=\\{1,\\ldots,2n\\}$ avoiding $P_1=\\{123,132,213\\}$. Draw each matched pair as an arc from its smaller endpoint to its larger one. A pattern $p=p_1p_2p_3$ occurs if three arcs $(\\ell_i,r_i)$ satisfy\n$$\\ell_1<\\ell_2<\\ell_3<\\min(r_1,r_2,r_3)$$\nand $r_i<r_j$ if and only if $p_i>p_j$ for all $i,j\\in\\{1,2,3\\}$. A matching avoids $P_1$ if no pattern in $P_1$ occurs.\n\nEnumerate these matchings for every $n$. The Lean target verifies the following generating function. Let $C_k$ be the $k$th Catalan number, let $F_k$ be the Fibonacci numbers with $F_0=0$ and $F_1=1$, and put\n$$A(z)=\\sum_{n\\ge 0}a_nz^n,\\qquad H(z)=\\sum_{k\\ge 0}C_kF_{k+3}z^k.$$\nProve that\n$$A(z)=\\frac{1-zH(z)}{1-z-zH(z)}.$$\nThe denominator has coefficient $1$ in degree zero, so the Lean target states the equivalent product identity $(1-z-zH(z))A(z)=1-zH(z)$ in $\\mathbb{Z}[[z]]$.",
+      "title": "Biswas–Shankar–Sivasubramanian Question 1 on perfect matchings avoiding {123, 132, 213}"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化有序顶点集上普通完美匹配的规避计数，并给出覆盖所有规模的卡塔兰数与斐波那契数生成函数。分母常数项为一使乘积恒等式与商式等价，确定每个系数。",
+      "credit": "原题由 Sucharita Biswas、Umesh Shankar 和 Sivaramakrishnan Sivasubramanian 在 arXiv:2609.08562v1 第 33 页问题 1 提出。生成函数及形式化结果归功于 TrureTuring 贡献者在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TripleAvoidingMatchings.result。",
+      "motivation": "原论文将三阶模式的三元集合划分为十一类形状 Wilf 等价类，其中两类的完美匹配计数仍待解决。第 33 页问题 1 的第一子问要求 P1 的所有规模计数，第 7 页表 2 给出了n 为 1 至 8 时的计数。",
+      "statement": "对每个整数 $n\\ge 0$，令 $a_n$ 为有序集合 $[2n]=\\{1,\\ldots,2n\\}$ 上避开模式集 $P_1=\\{123,132,213\\}$ 的完美匹配数。把每一对匹配顶点画成一条从较小端点到较大端点的弧。若存在三条弧 $(\\ell_i,r_i)$ 满足\n$$\\ell_1<\\ell_2<\\ell_3<\\min(r_1,r_2,r_3)$$\n且对任意 $i,j\\in\\{1,2,3\\}$ 都有 $r_i<r_j$ 当且仅当 $p_i>p_j$，就称模式 $p=p_1p_2p_3$ 出现。若 $P_1$ 中的三个模式均未出现，则称该匹配避开 $P_1$。\n\n求所有 $n$ 对应的匹配数。Lean 目标验证如下生成函数。记 $C_k$ 为第 $k$ 个卡塔兰数，$F_k$ 为满足 $F_0=0$ 和 $F_1=1$ 的斐波那契数列，并令\n$$A(z)=\\sum_{n\\ge 0}a_nz^n,\\qquad H(z)=\\sum_{k\\ge 0}C_kF_{k+3}z^k.$$\n证明\n$$A(z)=\\frac{1-zH(z)}{1-z-zH(z)}.$$\n分母的零次项系数为 $1$，因此 Lean 目标采用 $\\mathbb{Z}[[z]]$ 中等价的乘积恒等式 $(1-z-zH(z))A(z)=1-zH(z)$。",
+      "title": "Biswas–Shankar–Sivasubramanian 问题 1（避开 {123, 132, 213} 的完美匹配计数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072550-15AE-BiswasShankarSivasubramanianP1Matchings",
+  "review_scope": {
+    "boundary_cases": "For n = 0 the unique empty matching contributes one. For n = 1,2 the three-arc condition is impossible, and the counts agree with the first two positive-size entries of Table 2. Both sides of the product have constant coefficient one when the count series has its required empty count.",
+    "correspondence": {
+      "conclusion": "The fixed equality (1 − z − zH)A = 1 − zH determines the complete coefficient sequence because the multiplier has constant coefficient one. The coefficients of H are catalan k times Nat.fib (k + 3).",
+      "correspondence": "The order-preserving shift between [2n] and Fin (2*n) gives the same arcs and relative label order. The filter cardinality matches equation (1). Formal series equality supplies an answer for every size, and the archived solution dossier records the displayed Catalan-Fibonacci formula.",
+      "definitions": "BSSP1.Matching is the fixed-point-free involution model of perfect matchings on the ordered set. BSSP1.Occurs selects three arcs with all left endpoints before all right endpoints and reversed right-endpoint label order. BSSP1.Avoids quantifies over the exact three zero-based vectors.",
+      "hypotheses": "Every vertex is paired exactly once, and the only filter is avoidance of the stated patterns. All natural sizes are allowed including zero, consistent with the ordinary empty matching convention.",
+      "reviewer": "site-review-GAqwsKgGv6hXe-lVe6mijWn4JZpzZt0MGQw3bBxojJI",
+      "scope": "This registration covers the P1 clause of Question 1, with the separate P13 clause recorded at the same source location and Class X of Table 2. The paper leaves both enumerations open and the prior-solution reference credits the later fixed P1 result.",
+      "source_statement": "arXiv:2609.08562v1, p. 33, Section 6, Question 1 first clause asks to enumerate matchings avoiding P1 = {123, 132, 213}. Section 4 pp. 18–19, equation (1) and Figure 1 define the relevant matching count and pattern convention."
+    },
+    "dependencies": "The frozen target imports only the stated Mathlib Catalan, Fibonacci and formal power series modules. Its remaining matching and counting definitions are supplied verbatim in Target.lean. The later proof may use the pinned TrureTuring result, independently of the target definition.",
+    "domains": "Sizes and coefficient indices are natural numbers. Vertices and pattern positions are finite ordered types. Counts are natural numbers and the formal series coefficients are integers.",
+    "nonvacuity": "For each n, matching adjacent consecutive vertices gives a P1-avoider. The count series and the weight series are fixed by total coefficient functions, and the denominator is a formal unit, so there is a unique specified candidate enumeration.",
+    "preparer": "site-publication-51226262556d8c972a0bce778bc11a831fb8b699",
+    "reviewer": "site-review-GAqwsKgGv6hXe-lVe6mijWn4JZpzZt0MGQw3bBxojJI",
+    "source_sha256": "95f5db976d0c438d52a38b9eed3608bd225b58940a93a8bf21a34a36ad908fc1",
+    "target_digest": "6400df60f5c6194b8b1bcf7d61c0fdaf00d68264b5c1360234e31599b31caf7f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sucharita Biswas",
+      "Umesh Shankar",
+      "Sivaramakrishnan Sivasubramanian"
+    ],
+    "locator": "arXiv:2609.08562v1, p. 33, §6, Question 1, the P₁ = {123, 132, 213} clause.",
+    "path": "README.md",
+    "prior_credit": "Biswas, Shankar and Sivasubramanian posed the P₁ enumeration in Question 1 and listed counts for n = 1 through 8 in Table 2. The TrureTuring contributors proved the generating function for all sizes in the cited fixed Lean declaration.",
+    "revision": "51226262556d8c972a0bce778bc11a831fb8b699",
+    "sha256": "95f5db976d0c438d52a38b9eed3608bd225b58940a93a8bf21a34a36ad908fc1"
+  },
+  "source_digest": "95f5db976d0c438d52a38b9eed3608bd225b58940a93a8bf21a34a36ad908fc1",
+  "sources": {
+    "README.md": {
+      "sha256": "95f5db976d0c438d52a38b9eed3608bd225b58940a93a8bf21a34a36ad908fc1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Catalan.Basic\nimport Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.RingTheory.PowerSeries.Basic\n\n/-- Perfect matchings of the ordered set of 2n vertices. -/\nabbrev BSSP1.Matching (n : ℕ) : Type :=\n  { σ : Fin (2 * n) → Fin (2 * n) // ∀ v, σ (σ v) = v ∧ σ v ≠ v }\n\nnoncomputable instance BSSP1.matchingFintype (n : ℕ) : Fintype (BSSP1.Matching n) :=\n  Fintype.ofFinite _\n\n/-- The three left endpoints precede all three right endpoints, whose order reverses the labels. -/\ndef BSSP1.Occurs {n : ℕ} (m : BSSP1.Matching n) (p : Fin 3 → Fin 3) : Prop :=\n  ∃ l : Fin 3 → Fin (2 * n), StrictMono l ∧ (∀ i, l 2 < m.1 (l i)) ∧\n    ∀ i j, m.1 (l i) < m.1 (l j) ↔ p j < p i\n\n/-- The zero-based labels for the patterns 123, 132 and 213. -/\ndef BSSP1.patterns : Set (Fin 3 → Fin 3) := {![0, 1, 2], ![0, 2, 1], ![1, 0, 2]}\n\ndef BSSP1.Avoids {n : ℕ} (m : BSSP1.Matching n) : Prop :=\n  ∀ p ∈ BSSP1.patterns, ¬ BSSP1.Occurs m p\n\nopen Classical in\nnoncomputable def BSSP1.count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun m : BSSP1.Matching n => BSSP1.Avoids m).card\n\nnoncomputable def BSSP1.countSeries : PowerSeries ℤ :=\n  PowerSeries.mk fun n => (BSSP1.count n : ℤ)\n\nnoncomputable def BSSP1.catalanFibSeries : PowerSeries ℤ :=\n  PowerSeries.mk fun k => ((catalan k * Nat.fib (k + 3) : ℕ) : ℤ)\n\n/-- The formal generating function identity for the P1 clause of Question 1. -/\ndef wishpool_target_prop : Prop :=\n  (1 - PowerSeries.X - PowerSeries.X * BSSP1.catalanFibSeries) * BSSP1.countSeries =\n    1 - PowerSeries.X * BSSP1.catalanFibSeries\n",
+    "state": "preparing",
+    "target_digest": "6400df60f5c6194b8b1bcf7d61c0fdaf00d68264b5c1360234e31599b31caf7f"
+  },
+  "target_id": "proposition"
+}
